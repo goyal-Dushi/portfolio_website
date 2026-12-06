@@ -19,8 +19,8 @@
             "dest": "src/server.ts"
         },
         {
-            "src": "/favicon.ico",
-            "dest": "/favicon.ico"
+            "src": "/dgx.png",
+            "dest": "/dgx.png"
         },
         {
             "src": "/assets/(.*)",
