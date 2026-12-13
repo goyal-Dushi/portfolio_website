@@ -1,4 +1,4 @@
-const CLOUDFRONT_DOMAIN="https://d2ngt11nqy98uh.cloudfront.net"
+const CLOUDFRONT_DOMAIN = 'https://d2ngt11nqy98uh.cloudfront.net';
 
 const downloadResume = async (): Promise<void> => {
     const response = await fetch(`${CLOUDFRONT_DOMAIN}/Dushyant-Resume.pdf`);
@@ -23,18 +23,20 @@ const downloadResume = async (): Promise<void> => {
     window.URL.revokeObjectURL(url);
 };
 
-export const initResumeDownload = async () => {
-    const downloadButton = document.querySelector('.resume-icon');
-    if (!downloadButton) return;
+export const initResumeDownload = () => {
+    const buttons = document.querySelectorAll<HTMLElement>('[data-download-action="downloadResume"]');
+    if (buttons.length === 0) return;
 
-    downloadButton.addEventListener('click', async (e) => {
-        e.preventDefault();
-        try {
-            await downloadResume();
-        } catch (error) {
-            console.error('Error downloading resume:', error);
-            alert('Could not download resume. Please check the console for details.');
-        }
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await downloadResume();
+            } catch (error) {
+                console.error('Error downloading resume:', error);
+                alert('Could not download resume. Please try again later.');
+            }
+        });
     });
 };
 

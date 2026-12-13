@@ -19,16 +19,8 @@
             "dest": "src/server.ts"
         },
         {
-            "src": "/favicon.ico",
-            "dest": "/favicon.ico"
-        },
-        {
             "src": "/assets/(.*)",
             "dest": "/assets/$1"
-        },
-        {
-            "src": "/images/(.*)",
-            "dest": "/images/$1"
         },
         {
             "src": "/(.*)",
