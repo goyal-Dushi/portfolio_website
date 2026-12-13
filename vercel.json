@@ -19,16 +19,8 @@
             "dest": "src/server.ts"
         },
         {
-            "src": "/dgx.png",
-            "dest": "/dgx.png"
-        },
-        {
             "src": "/assets/(.*)",
             "dest": "/assets/$1"
-        },
-        {
-            "src": "/images/(.*)",
-            "dest": "/images/$1"
         },
         {
             "src": "/(.*)",
