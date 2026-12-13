@@ -1,0 +1,43 @@
+# Flow B: Manual GitHub & LeetCode Sync -> AWS S3 portfolio.json
+# ------------------------------------------------------------------
+# Triggered ONLY manually via GitHub Actions UI ("Run workflow").
+# Updates `portfolio.json` directly on AWS S3 (single source of truth).
+# Does NOT commit or store duplicate JSON copies in this repository.
+# Does NOT invoke AWS Textract or Bedrock (handled solely by Lambda Flow A).
+
+name: Sync GitHub & LeetCode Stats to S3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch GitHub & LeetCode and update S3 portfolio.json
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+          S3_PORTFOLIO_KEY: ${{ secrets.S3_PORTFOLIO_KEY || 'portfolio.json' }}
+          CLOUDFRONT_DOMAIN: ${{ secrets.CLOUDFRONT_DOMAIN || 'https://d2ngt11nqy98uh.cloudfront.net' }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          LEETCODE_USERNAME: ${{ secrets.LEETCODE_USERNAME }}
+        run: python scripts/aggregate.py
