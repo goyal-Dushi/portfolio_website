@@ -37,7 +37,7 @@ export function initModals() {
     // Light dismiss when clicking outside the card (on the dialog backdrop)
     dialogEl.addEventListener('click', (e) => {
         if (e.target === dialogEl) {
-            dialogEl.close();
+            dialogEl?.close();
         }
     });
 }
